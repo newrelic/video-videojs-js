@@ -1,0 +1,32 @@
+name: S3 Upload
+
+# Manually uploads a specific release version to S3.
+# Use this when:
+#   - The S3 upload failed during an automated release
+#   - A specific version needs to be re-deployed to S3
+#
+# This workflow checks out the specified release tag (or master), rebuilds
+# the project, uploads both the versioned and latest files to S3, and
+# verifies the upload against the built artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: 'Release tag to upload (e.g. v2.2.0). Leave empty to use master.'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  id-token: write  # OIDC token for AWS role assumption
+
+jobs:
+  upload:
+    name: Upload to S3
+    uses: newrelic/video-core-js/.github/workflows/s3-upload.yml@2a53e6fde68e2ae0ac960d4449d01fd2d6f765f3 # master
+    with:
+      release-tag: ${{ inputs.release-tag }}
+      s3-path: 'media-agents/browser/videojs'
+      enable-s3-upload: true
+    secrets: inherit
