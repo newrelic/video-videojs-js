@@ -5,15 +5,15 @@ on:
   workflow_call:
 
 permissions:
-  contents: write
-  id-token: write
+  contents: write      # video-core-js creates the GitHub Release on behalf of this repo
+  id-token: write      # npm Trusted Publishing + attestation OIDC
+  attestations: write  # actions/attest-build-provenance
+  actions: write       # dispatch release-notes-docs-pr.yml after publish
 
 jobs:
   build-and-publish:
-    uses: newrelic/video-core-js/.github/workflows/npm-publish.yml@master
+    uses: newrelic/video-core-js/.github/workflows/npm-publish.yml@2a53e6fde68e2ae0ac960d4449d01fd2d6f765f3 # master
     with:
       s3-path: 'media-agents/browser/videojs'
       file-to-upload: 'dist/umd/newrelic-video-videojs.min.js'
-    secrets:
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    secrets: inherit   # passes GITHUB_TOKEN + AWS keys so video-core-js can create the release
