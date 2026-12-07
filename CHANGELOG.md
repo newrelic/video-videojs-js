@@ -1,5 +1,5 @@
 ## [5.0.3](https://github.com/newrelic/video-videojs-js/compare/v5.0.2...v5.0.3) (2026-12-07)
-- **Bug fix: release hardening ([#151](https://github.com/newrelic/video-videojs-js/issues/151))**
+- **fix: Update Video-core Version**
 
 ## [5.0.2](https://github.com/newrelic/video-videojs-js/compare/v5.0.1...v5.0.2) (2026-10-30)
 
