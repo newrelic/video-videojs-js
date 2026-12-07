@@ -752,7 +752,10 @@ ACTUAL=$(openssl dgst -sha384 -binary newrelic-video-videojs.${VERSION}.min.js |
 For releases published via GitHub Actions, verify the build provenance using the [GitHub CLI](https://cli.github.com):
 
 ```bash
-gh attestation verify newrelic-video-videojs.X.Y.Z.min.js \
+VERSION="X.Y.Z"
+
+curl -O https://download.newrelic.com/media-agents/browser/videojs/newrelic-video-videojs.${VERSION}.min.js
+gh attestation verify newrelic-video-videojs.${VERSION}.min.js \
   --repo newrelic/video-videojs-js \
   --signer-workflow newrelic/video-core-js/.github/workflows/npm-publish.yml
 ```
