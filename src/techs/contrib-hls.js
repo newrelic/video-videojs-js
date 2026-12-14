@@ -11,6 +11,15 @@ export default class ContribHlsTech {
     return null;
   }
 
+  isLive() {
+    try {
+      // VHS marks VOD playlists (and static DASH) with endList.
+      var media = this.tech.playlists.media();
+      if (media) return !media.endList;
+    } catch (err) {}
+    return null;
+  }
+
   getRenditionName() {
     try {
       var media = this.tech.playlists.media();

@@ -46,4 +46,44 @@ describe('VideojsTracker', () => {
       expect(Log.warn).toHaveBeenCalled();
     });
   });
+
+  describe('isLive', () => {
+    // tech: what player.tech() returns; el: the tech's <video> element.
+    function makePlayer({ duration, tech = {}, el = { currentSrc: 'https://cdn.example.com/v.mp4' } }) {
+      return {
+        duration: () => duration,
+        tech: () => ({ ...tech, el: () => ({ ...el, player: {} }) }),
+      };
+    }
+
+    it('uses the VHS playlist when available, ignoring duration', () => {
+      const tech = { vhs_: { playlists: { media: () => ({ endList: false }) } } };
+      const t = new VideojsTracker(makePlayer({ duration: 38, tech }), {});
+      expect(t.isLive()).toBe(true);
+    });
+
+    it('falls back to duration when the tech wrapper cannot tell yet', () => {
+      const tech = { vhs_: { playlists: { media: () => undefined } } };
+      const t = new VideojsTracker(makePlayer({ duration: Infinity, tech }), {});
+      expect(t.isLive()).toBe(true);
+    });
+
+    it('returns false for native VOD (finite duration)', () => {
+      const t = new VideojsTracker(makePlayer({ duration: 20 }), {});
+      expect(t.isLive()).toBe(false);
+    });
+
+    it('returns null before metadata loads (NaN duration)', () => {
+      const t = new VideojsTracker(makePlayer({ duration: NaN }), {});
+      expect(t.isLive()).toBeNull();
+    });
+
+    it('returns null for a finite duration on an MSE-fed element without a tech wrapper', () => {
+      const t = new VideojsTracker(
+        makePlayer({ duration: 38, el: { currentSrc: 'blob:https://example.com/abc' } }),
+        {},
+      );
+      expect(t.isLive()).toBeNull();
+    });
+  });
 });

@@ -13,6 +13,26 @@ describe('HlsJsTech', () => {
     });
   });
 
+  describe('isLive', () => {
+    const withMedia = (media) => makeTech({ vhs_: { playlists: { media: () => media } } });
+
+    it('is true for a playlist without endList (live)', () => {
+      expect(new HlsJsTech(withMedia({ endList: false })).isLive()).toBe(true);
+    });
+
+    it('is false for a playlist with endList (VOD)', () => {
+      expect(new HlsJsTech(withMedia({ endList: true })).isLive()).toBe(false);
+    });
+
+    it('is null before the media playlist loads', () => {
+      expect(new HlsJsTech(withMedia(undefined)).isLive()).toBeNull();
+    });
+
+    it('is null when vhs_ has no playlists', () => {
+      expect(new HlsJsTech(makeTech({ vhs_: {} })).isLive()).toBeNull();
+    });
+  });
+
   describe('isUsing', () => {
     it('is true when the tech exposes vhs_', () => {
       expect(HlsJsTech.isUsing(makeTech({ vhs_: {} }))).toBe(true);
