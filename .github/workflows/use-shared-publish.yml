@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-and-publish:
-    uses: newrelic/video-core-js/.github/workflows/npm-publish.yml@2a53e6fde68e2ae0ac960d4449d01fd2d6f765f3 # master
+    uses: newrelic/video-core-js/.github/workflows/npm-publish.yml@3992585342ba63e46e5d1118c9eadf623b01088c # master
     with:
       s3-path: 'media-agents/browser/videojs'
       file-to-upload: 'dist/umd/newrelic-video-videojs.min.js'
