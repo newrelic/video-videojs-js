@@ -169,6 +169,23 @@ export default class VideojsTracker extends nrvideo.VideoTracker {
     }
   }
 
+  isLive() {
+    let tech = this.getTech();
+    if (tech && tech.isLive) {
+      const live = tech.isLive();
+      if (typeof live === 'boolean') return live;
+    }
+    // Native playback: Infinity is live, NaN means metadata hasn't loaded.
+    const duration = this.player.duration();
+    if (Number.isNaN(duration)) return null;
+    if (duration === Infinity) return true;
+    // A finite duration only proves VOD when the <video> isn't fed by MSE
+    // (e.g. a third-party hls.js source handler with a growing live duration).
+    const el = this.player.tech({ IWillNotUseThisInPlugins: true })?.el();
+    const isMse = Boolean(el && (el.srcObject || (el.currentSrc || '').startsWith('blob:')));
+    return isMse ? null : false;
+  }
+
   getPlayerName() {
     return this.player?.name() || 'videojs';
   }

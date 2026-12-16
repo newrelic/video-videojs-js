@@ -8,6 +8,15 @@ export default class HlsJs {
     return this.tech.url;
   }
 
+  isLive() {
+    try {
+      // VHS marks VOD playlists (and static DASH) with endList.
+      var media = this.tech.playlists.media();
+      if (media) return !media.endList;
+    } catch (err) {}
+    return null;
+  }
+
   getRenditionName(tech) {
     try {
       var level = this.tech.levels[this.tech.currentLevel];

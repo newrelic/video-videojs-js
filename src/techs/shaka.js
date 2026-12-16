@@ -11,6 +11,13 @@ export default class ShakaTech {
     return null;
   }
 
+  isLive() {
+    try {
+      return this.tech.isLive();
+    } catch (err) {}
+    return null;
+  }
+
   getRenditionBitrate(tech) {
     try {
       const bitrate = this.tech.getStats().streamBandwidth;
